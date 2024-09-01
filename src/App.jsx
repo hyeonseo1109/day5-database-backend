@@ -2,27 +2,32 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import { useEffect } from 'react';
 import FilmCard from './components/FilmCard';
-import { useFilmStore } from './store';
+import { useFilmStore, usePostStore } from './store';
 import MyDrawer from './components/MyDrawer'
 import FilmPostModal from './components/FIlmPostModal';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   const { films, getFilms } = useFilmStore();
+  const { getPosts } = usePostStore();
   
   useEffect(() => {
+    getPosts(10, 1)
     getFilms(10, 1)
-  }, [getFilms])
+  }, [getFilms, getPosts])
   
-  console.log(films)
-
   return (
-    <Box sx={{ display: 'flex' }}>
+    <Box sx={{ display: 'flex', width: '100%' }}>
       <MyDrawer></MyDrawer>
-      <Box component="main" sx={{ p: 3 }}>
+      <Box component="main" sx={{ py: 3, px: 10, display: 'flex', justifyContent: 'center', width: '100%', flexDirection: 'column' }}>
         <Toolbar />
-          {films.map(e => <FilmCard key={e.film_id + e.title} film_id={e.film_id} title={e.title} description={e.description}></FilmCard>)}
+        <Box sx={{ display: 'flex', justifyContent: 'center', flexDirection: 'column'}}>
+          {films.map(e => <FilmCard key={e.film_id + e.title} film={e} ></FilmCard>)}
+        </Box>
       </Box>
       <FilmPostModal></FilmPostModal>
+      <ToastContainer position="bottom-center"/>
     </Box>
   );
 }

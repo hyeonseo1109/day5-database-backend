@@ -4,9 +4,10 @@ import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 
 export default function Comment(props) {
-  const { comment_id } = props
-  const commentor = 'hey'
-  const content = 'test'
+  const { customer, content } = props.comment
+  const firstName = customer.first_name
+  const lastName = customer.last_name
+  const commentor = firstName + ' ' + lastName
 
   return (
     <Box sx={{ mb: 1 }}>

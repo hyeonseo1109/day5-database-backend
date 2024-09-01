@@ -5,19 +5,22 @@ import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useModalStore, usePostStore } from "../store";
-import { useEffect } from "react";
 
 export default function FilmCard(props) {
-  const { film_id, title, description } = props;
-  const { getOnePost } = usePostStore();
+  const { film } = props;
+  const { posts, setCurrentPost } = usePostStore();
   const { openModal } = useModalStore();
   const handleOpen = () => {
-    getOnePost(film_id);
+    const currentPost = posts.find(p => p.film_id === film.film_id)
+    currentPost.film = { 
+      title: film.title
+    } 
+    setCurrentPost(currentPost);
     openModal();
   }
   
   return (
-    <Box sx={{ minWidth: 275 }}>
+    <Box sx={{ minWidth: 275, mb: 1 }}>
       <Card variant="outlined">
         <CardContent>
           <Typography
@@ -28,10 +31,10 @@ export default function FilmCard(props) {
               fontWeight: 700,
             }}
           >
-            {title}
+            {film.title}
           </Typography>
           <Typography sx={{ color: "text.secondary", mb: 1.5 }}>
-            {description}
+            {film.description}
           </Typography>
         </CardContent>
         <CardActions>

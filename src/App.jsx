@@ -1,35 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import { useEffect } from 'react';
+import FilmCard from './components/FilmCard';
+import { useFilmStore } from './store';
+import MyDrawer from './components/MyDrawer'
+import FilmPostModal from './components/FIlmPostModal';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { films, getFilms } = useFilmStore();
+  
+  useEffect(() => {
+    getFilms(10, 1)
+  }, [getFilms])
+  
+  console.log(films)
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Box sx={{ display: 'flex' }}>
+      <MyDrawer></MyDrawer>
+      <Box component="main" sx={{ p: 3 }}>
+        <Toolbar />
+          {films.map(e => <FilmCard key={e.film_id + e.title} film_id={e.film_id} title={e.title} description={e.description}></FilmCard>)}
+      </Box>
+      <FilmPostModal></FilmPostModal>
+    </Box>
+  );
 }
 
-export default App
+export default App;

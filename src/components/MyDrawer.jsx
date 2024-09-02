@@ -14,7 +14,7 @@ import {
 import Button from '@mui/material/Button';
 import { useState } from "react";
 const drawerWidth = 240;
-const navItems = ["Home", "About", "Contact"];
+const navItems = ["Home"];
 
 export default function MyDrawer(props) {
   const { window } = props;
@@ -35,14 +35,14 @@ export default function MyDrawer(props) {
             onClick={handleDrawerToggle}
             sx={{ mr: 2, display: { sm: "none" } }}
           >
-            Menu
+          Pagila
           </IconButton>
           <Typography
             variant="h6"
             component="div"
             sx={{ flexGrow: 1, display: { xs: "none", sm: "block" } }}
           >
-            MUI
+            Pagila
           </Typography>
           <Box sx={{ display: { xs: "none", sm: "block" } }}>
             {navItems.map((item, i) => (
@@ -72,7 +72,7 @@ export default function MyDrawer(props) {
         >
           <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
             <Typography variant="h6" sx={{ my: 2 }}>
-              MUI
+            Pagila
             </Typography>
             <Divider />
             <List>

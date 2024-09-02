@@ -129,14 +129,6 @@ export const useLikeStore = create(
   )
 );
 
-// {
-//   "comment_id": 1,
-//   "post_id": 1,
-//   "customer_id": 1,
-//   "content": "Great movie! The acting was superb.",
-//   "created_at": "2024-08-01T10:00:00.000Z",
-//   "updated_at": "2024-08-01T10:00:00.000Z",
-// },
 export const useCommentStore = create(devtools((set) => ({
   comments: [],
   getComments: async (limit, page) => {

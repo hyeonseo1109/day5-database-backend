@@ -45,6 +45,7 @@ export default function FilmPostModal() {
   } 
   const handleSubmitComment = (comment) => {
     createComment(post_id, CUSTOMER_ID, comment)
+    getComments(10, 1)
   }
 
   useEffect(() => {
@@ -130,6 +131,7 @@ export default function FilmPostModal() {
               ></TextareaAutosize>
               <Button onClick={() => handleSubmitComment(comment)}>Send</Button>
             </CardContent>
+            {/* TODO: Show more than 10 comments */}
             <CardContent
               sx={{
                 overflow: "scroll",

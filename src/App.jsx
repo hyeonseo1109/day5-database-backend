@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import FilmCard from './components/FilmCard';
 import { useFilmStore, usePostStore } from './store';
 import MyDrawer from './components/MyDrawer'
-import FilmPostModal from './components/FIlmPostModal';
+import FilmPostModal from './components/FilmPostModal';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 

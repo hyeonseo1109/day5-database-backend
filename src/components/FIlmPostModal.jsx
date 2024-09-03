@@ -36,6 +36,7 @@ export default function FilmPostModal() {
   const { comments, getComments, createComment } = useCommentStore();
   const { post_id } = currentPost;
   const [comment, setComment] = useState('');
+  
   const handleClose = () => {
     empty();
     closeModal();
@@ -45,12 +46,12 @@ export default function FilmPostModal() {
   } 
   const handleSubmitComment = (comment) => {
     createComment(post_id, CUSTOMER_ID, comment)
-    getComments(10, 1)
+    getComments(post_id, 10, 1)
   }
 
   useEffect(() => {
     if (post_id !== 0) {
-      getComments(10, 1);
+      getComments(post_id, 10, 1);
       getIsLiked(post_id, CUSTOMER_ID);
       getCount(post_id);
     }
@@ -77,7 +78,7 @@ export default function FilmPostModal() {
               component="img"
               height="500"
               image={`/posters/${currentPost?.post_id}.jpg`}
-              alt="Paella dish"
+              alt={currentPost.content}
             />
             <CardContent
               sx={{

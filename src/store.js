@@ -80,7 +80,7 @@ export const useLikeStore = create(
       isLiked: false,
       getCount: async (postId) => {
         try {
-          const res = await api.get(`/post/like/${postId}?count=true`);
+          const res = await api.get(`/film/post/like/${postId}?count=true`);
           set({ count: res.data.count });
         } catch (e) {
           DEV && console.error(e.stack);
@@ -90,7 +90,7 @@ export const useLikeStore = create(
       getIsLiked: async (postId, customerId) => {
         try {
           const res = await api.get(
-            `/post/like/${postId}/customer/${customerId}`
+            `/film/post/like/${postId}/customer/${customerId}`
           );
           set({ isLiked: res.data.isLiked });
         } catch (e) {
@@ -100,7 +100,7 @@ export const useLikeStore = create(
       },
       like: async (postId, customerId) => {
         try {
-          await api.post(`/post/like`, {
+          await api.post(`/film/post/like`, {
             reactionType: "LIKE",
             customerId,
             postId,
@@ -114,7 +114,7 @@ export const useLikeStore = create(
       unlike: async (postId, customerId) => {
         try {
           await api.delete(
-            `/post/like/${postId}/customer/${customerId}`
+            `/film/post/like/${postId}/customer/${customerId}`
           );
           set(({ count }) => ({ count: count - 1, isLiked: false }));
         } catch (e) {
@@ -131,9 +131,9 @@ export const useLikeStore = create(
 
 export const useCommentStore = create(devtools((set) => ({
   comments: [],
-  getComments: async (limit, page) => {
+  getComments: async (postId, limit, page) => {
     try {
-      const res = await api.get(`comment?limlt=${limit}&page=${page}`)
+      const res = await api.get(`film/post/${postId}/comment/?limlt=${limit}&page=${page}`)
       set({ comments: res.data.data })
     } catch (e) {
       DEV && console.error(e.stack);
@@ -142,7 +142,7 @@ export const useCommentStore = create(devtools((set) => ({
   },
   createComment: async (postId, customerId, comment) => {
     try {
-      await api.post(`comment`, {
+      await api.post(`film/post/${postId}/comment`, {
         postId,
         customerId,
         content: comment

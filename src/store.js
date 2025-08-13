@@ -33,7 +33,7 @@ const nullPost = {
   film: {
     title: "",
   },
-};
+}; 
 
 export const usePostStore = create(
   devtools(

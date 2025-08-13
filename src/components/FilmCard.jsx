@@ -19,6 +19,7 @@ export default function FilmCard(props) {
     openModal();
   }
   
+  
   return (
     <Box sx={{ minWidth: 275, mb: 1 }}>
       <Card variant="outlined">

@@ -10,7 +10,7 @@ export const useFilmStore = create(
       films: [],
       getFilms: async (limit, page) => {
         try {
-          const res = await api.get(`/film?limlt=${limit}&page=${page}`);
+          const res = await api.get(`/film?limit=${limit}&page=${page}`);
           set({ films: res.data.data });
         } catch (e) {
           DEV && console.error(e.stack);
@@ -58,7 +58,7 @@ export const usePostStore = create(
       },
       getPosts: async (limit, page) => {
         try {
-          const res = await api.get(`/film/post?limlt=${limit}&page=${page}`);
+          const res = await api.get(`/film/post?limit=${limit}&page=${page}`);
           set({ posts: res.data.data });
         } catch (e) {
           DEV && console.error(e.stack);
@@ -133,7 +133,7 @@ export const useCommentStore = create(devtools((set) => ({
   comments: [],
   getComments: async (postId, limit, page) => {
     try {
-      const res = await api.get(`film/post/${postId}/comment/?limlt=${limit}&page=${page}`)
+      const res = await api.get(`film/post/${postId}/comment/?limit=${limit}&page=${page}`)
       set({ comments: res.data.data })
     } catch (e) {
       DEV && console.error(e.stack);
